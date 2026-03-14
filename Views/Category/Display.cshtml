@@ -1,0 +1,41 @@
+﻿@model truonghuyviet_buoi3.Models.Category
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h3 class="mb-0">Category Details</h3>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Category ID</dt>
+                <dd class="col-sm-9">@Model.Id</dd>
+
+                <dt class="col-sm-3">Category Name</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+            </dl>
+
+            <hr />
+            <h4>Products in this Category</h4>
+            @if (Model.Products != null && Model.Products.Any())
+            {
+                <ul class="list-group">
+                    @foreach (var prod in Model.Products)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            @prod.Name
+                            <span class="badge bg-primary rounded-pill">@prod.Price.ToString("N0") VNĐ</span>
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <p class="text-muted italic">No products available in this category.</p>
+            }
+        </div>
+        <div class="card-footer">
+            <a asp-action="Update" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>

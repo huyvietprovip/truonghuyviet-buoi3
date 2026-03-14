@@ -1,0 +1,19 @@
+﻿@model truonghuyviet_buoi3.Models.Category
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3>Add New Category</h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="Add" method="post">
+                <div class="form-group mb-3">
+                    <label class="form-label">Category Name</label>
+                    <input asp-for="Name" class="form-control" placeholder="Enter name..." />
+                </div>
+                <button type="submit" class="btn btn-success">Save</button>
+                <a asp-action="Index" class="btn btn-secondary">Back</a>
+            </form>
+        </div>
+    </div>
+</div>

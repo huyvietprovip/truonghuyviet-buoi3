@@ -1,0 +1,104 @@
+﻿@{
+    ViewData["Title"] = "Trang Chủ Quản Lý";
+}
+
+<div class="container-fluid py-5 px-5">
+    <div class="text-center mb-5 pb-3">
+        <h1 class="display-3 fw-bold text-primary mb-3">HỆ THỐNG QUẢN LÝ KHO</h1>
+        <p class="fs-4 text-secondary mx-auto" style="max-width: 700px;">
+            Chào mừng bạn đến với ứng dụng quản lý sản phẩm. Vui lòng chọn chức năng bên dưới để bắt đầu làm việc.
+        </p>
+        <div class="d-flex justify-content-center">
+            <hr class="border-primary border-3 opacity-75" style="width: 100px;">
+        </div>
+    </div>
+
+    <div class="row justify-content-center g-4">
+        <div class="col-md-5 col-lg-4">
+            <a asp-controller="Product" asp-action="Index" class="text-decoration-none">
+                <div class="card h-100 shadow border-0 rounded-4 menu-card overflow-hidden">
+                    <div class="card-body p-5 text-center bg-gradient-product text-white">
+                        <div class="icon-circle mb-4 mx-auto shadow-sm">
+                            <i class="bi bi-box-seam display-3"></i>
+                        </div>
+                        <h2 class="fw-bold mb-3">SẢN PHẨM</h2>
+                        <p class="opacity-75 mb-0">Xem danh sách, thêm mới, cập nhật và xóa các mặt hàng trong kho.</p>
+                    </div>
+                    <div class="card-footer bg-white py-3 border-0 text-center">
+                        <span class="text-primary fw-bold text-uppercase small tracking-wider">Truy cập ngay &rarr;</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-5 col-lg-4">
+            <a asp-controller="Category" asp-action="Index" class="text-decoration-none">
+                <div class="card h-100 shadow border-0 rounded-4 menu-card overflow-hidden">
+                    <div class="card-body p-5 text-center bg-gradient-category text-white">
+                        <div class="icon-circle mb-4 mx-auto shadow-sm">
+                            <i class="bi bi-tags display-3"></i>
+                        </div>
+                        <h2 class="fw-bold mb-3">DANH MỤC</h2>
+                        <p class="opacity-75 mb-0">Quản lý các nhóm ngành hàng, phân loại sản phẩm theo đặc tính.</p>
+                    </div>
+                    <div class="card-footer bg-white py-3 border-0 text-center">
+                        <span class="text-info fw-bold text-uppercase small tracking-wider">Truy cập ngay &rarr;</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="mt-5 pt-5 text-center">
+        <p class="text-muted small mb-0">Họ tên sinh viên: <strong>Trương Huy Việt</strong></p>
+        <p class="text-muted small">Mã học phần: <strong>Lab 3 - ASP.NET Core MVC</strong></p>
+    </div>
+</div>
+
+<style>
+    /* Bo góc rộng cho đồng bộ các trang khác */
+    .rounded-4 {
+        border-radius: 1.5rem !important;
+    }
+
+    /* Gradient cho card Sản phẩm */
+    .bg-gradient-product {
+        background: linear-gradient(135deg, #0d6efd 0%, #0043a8 100%);
+    }
+
+    /* Gradient cho card Danh mục */
+    .bg-gradient-category {
+        background: linear-gradient(135deg, #0dcaf0 0%, #0aa2c0 100%);
+    }
+
+    /* Vòng tròn chứa icon */
+    .icon-circle {
+        width: 120px;
+        height: 120px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+    /* Hiệu ứng khi di chuột vào Card */
+    .menu-card {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+        .menu-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 1.5rem 4rem rgba(0,0,0,0.15) !important;
+        }
+
+            .menu-card:hover .icon-circle {
+                background: rgba(255, 255, 255, 0.4);
+                transform: scale(1.1) rotate(5deg);
+            }
+
+    .tracking-wider {
+        letter-spacing: 1px;
+    }
+</style>
